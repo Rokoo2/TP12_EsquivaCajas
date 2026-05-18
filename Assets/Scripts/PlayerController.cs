@@ -31,11 +31,15 @@ public class PlayerController : MonoBehaviour
         transform.position = new Vector3(clampedX, transform.position.y, transform.position.z);
     }
 
-    void OnCollisionEnter(Collision col)
+void OnCollisionEnter(Collision col)
+{
+    if(col.gameObject.CompareTag("Caja"))
     {
-        if(col.gameObject.CompareTag("Caja"))
-        {
-            Destroy(gameObject);
-        }
+        GameObject.Find("Timer").GetComponent<Timer>().gameOver = true;
+
+        Destroy(col.gameObject);
+
+        Destroy(gameObject);
     }
+}
 }

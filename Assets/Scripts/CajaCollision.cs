@@ -9,6 +9,8 @@ public class CajaCollision : MonoBehaviour
         if(col.gameObject.CompareTag("Caja"))
         {
             col.gameObject.GetComponent<CajaSpawner>().LocateBoxAtRandomPosition();
+
+            col.gameObject.GetComponent<CajaMovement>().speed += 0.5f;
         }
     }
 }
